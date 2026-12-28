@@ -780,7 +780,7 @@ window.TOEFL_DATA = {
         { text: "how", mark: "B" },
         { text: "carefully", mark: null },
         { text: "is the experiment designed", mark: "C" },
-        { text: ", measurement errors", null },
+        { text: ", measurement errors", mark: null },
         { text: "can still occur.", mark: "D" }
       ],
       errorMark: "C",
