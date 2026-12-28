@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEFL Quest — Belajar Konsep &amp; Game TOEFL Seru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" id="navHomeBtn" role="button" tabindex="0">
+        <div class="brand-logo">TQ</div>
+        <div>
+          <span class="brand-title">TOEFL Quest</span>
+          <span class="brand-sub">Learn &amp; Play Arena</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-view="dashboard">🏠 Beranda</button>
+        <button class="nav-btn" data-view="concepts">📘 Konsep Dasar</button>
+        <button class="nav-btn" data-view="games">🎮 Arena Game</button>
+        <button class="nav-btn" data-view="review">📝 Bank Salah <span class="badge-pill" id="mistakeCountPill">0</span></button>
+      </nav>
+
+      <div class="hud-stats">
+        <div class="stat-chip xp-chip" title="Total XP &amp; Level">
+          <span>⭐</span>
+          <span id="hudLevel">Lv. 1</span>
+          <span class="divider">•</span>
+          <span id="hudXP">0 XP</span>
+        </div>
+        <div class="stat-chip streak-chip" title="Rekor Combo Terbaik">
+          <span>🔥</span>
+          <span id="hudStreak">0</span>
+        </div>
+        <button class="icon-btn" id="soundToggleBtn" title="Suara Efek On/Off" aria-label="Toggle Suara">🔊</button>
+        <button class="icon-btn" id="themeToggleBtn" title="Ganti Tema Terang/Gelap" aria-label="Toggle Tema">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+      <!-- VIEW: DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="pill-tag">🎯 Persiapan TOEFL ITP &amp; iBT Interaktif</span>
+            <h1>Kuasai Konsep TOEFL Lewat <span class="gradient-text">Mini-Games Seru</span></h1>
+            <p>Pelajari fondasi Structure, Reading, dan Listening secara ringkas, uji refleksmu di 4 mode game, dan pahami setiap jebakan soal lewat pembahasan mendalam.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="concepts">📘 Mulai Konsep Dasar</button>
+              <button class="btn btn-secondary" data-goto="games">🎮 Langsung Main Game</button>
+            </div>
+          </div>
+          <div class="hero-progress-card">
+            <div class="progress-header">
+              <span>Progres Belajar Kamu</span>
+              <strong id="dashRankName">Pemula Ambisius</strong>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="dashXpBar" style="width: 0%"></div>
+            </div>
+            <div class="xp-meta">
+              <span id="dashXpDetail">0 / 100 XP ke Level 2</span>
+              <span id="dashConceptsDone">0/9 Konsep Dikuasai</span>
+            </div>
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="statHighGrammar">0</div>
+                <div class="mini-stat-lbl">Best Grammar Blitz</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="statGamesPlayed">0</div>
+                <div class="mini-stat-lbl">Total Sesi Game</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="statBadgesCount">0/8</div>
+                <div class="mini-stat-lbl">Lencana Diraih</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>🏆 Lencana Pencapaian (Achievements)</h2>
+          <p>Buka semua lencana dengan menguasai materi dan mencetak skor tinggi!</p>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+
+        <div class="section-header">
+          <h2>🚀 Rekomendasi Langkah Cepat</h2>
+        </div>
+        <div class="quick-grid">
+          <div class="quick-card" data-start-game="grammar">
+            <div class="quick-icon">⚡</div>
+            <h3>Grammar Blitz (60 Detik)</h3>
+            <p>Uji kecepatanmu menjawab soal Structure &amp; bangun Combo x3!</p>
+            <span class="link-cta">Main Sekarang →</span>
+          </div>
+          <div class="quick-card" data-start-game="error">
+            <div class="quick-icon">🦅</div>
+            <h3>Error Hunter</h3>
+            <p>Klik langsung bagian kalimat yang salah pada soal Written Expression.</p>
+            <span class="link-cta">Berburu Error →</span>
+          </div>
+          <div class="quick-card" data-start-game="reading">
+            <div class="quick-icon">🔍</div>
+            <h3>Reading Detective</h3>
+            <p>Baca teks akademik, sorot bukti penting, dan pecahkan soal inferensi.</p>
+            <span class="link-cta">Mulai Investigasi →</span>
+          </div>
+          <div class="quick-card" data-start-game="listening">
+            <div class="quick-icon">🎧</div>
+            <h3>Listening Echo</h3>
+            <p>Dengarkan audio percakapan &amp; kuliah singkat langsung di browser.</p>
+            <span class="link-cta">Pasang Telinga →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: CONCEPTS ACADEMY -->
+      <section id="view-concepts" class="view">
+        <div class="section-header-row">
+          <div>
+            <h2>📘 Akademi Konsep Dasar TOEFL</h2>
+            <p>Pahami pola soal, rumus cepat, dan jebakan klasik sebelum masuk ke arena game.</p>
+          </div>
+          <div class="filter-pills" id="conceptFilterPills">
+            <button class="filter-btn active" data-filter="All">Semua</button>
+            <button class="filter-btn" data-filter="Structure">Structure</button>
+            <button class="filter-btn" data-filter="Reading">Reading</button>
+            <button class="filter-btn" data-filter="Listening">Listening</button>
+          </div>
+        </div>
+
+        <div class="concepts-layout">
+          <div class="concepts-list" id="conceptsList"></div>
+          <div class="concept-detail-pane" id="conceptDetailPane">
+            <div class="empty-state">
+              <div class="empty-icon">👈</div>
+              <h3>Pilih Materi di Sebelah Kiri</h3>
+              <p>Setiap konsep dilengkapi rumus cepat, contoh kalimat, peringatan jebakan, dan Mini-Check berhadiah +15 XP.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: GAMES ARENA -->
+      <section id="view-games" class="view">
+        <div id="gameSelectorScreen">
+          <div class="section-header-row">
+            <div class="section-header" style="margin-bottom:0;">
+              <h2>🎮 Pilih Mode Game TOEFL</h2>
+              <p>Pilih tingkat kesulitan atau mainkan secara <strong>Bertahap (Dasar → Menengah → Lanjutan)</strong>.</p>
+            </div>
+            <div class="filter-pills" id="difficultyFilterPills" aria-label="Pilih Tingkat Kesulitan">
+              <button class="filter-btn active" data-diff="Bertahap">📈 Bertahap</button>
+              <button class="filter-btn" data-diff="Dasar">🌱 Dasar</button>
+              <button class="filter-btn" data-diff="Menengah">🔥 Menengah</button>
+              <button class="filter-btn" data-diff="Lanjutan">🏆 Lanjutan</button>
+            </div>
+          </div>
+          <div class="games-menu-grid">
+            <article class="game-mode-card" data-start-game="grammar">
+              <div class="gm-badge">Structure • Time Attack</div>
+              <div class="gm-icon">⚡</div>
+              <h3>Grammar Blitz</h3>
+              <p>Jawab sebanyak mungkin soal Structure dalam 60 detik. Combo beruntun menggandakan skormu hingga 3x!</p>
+              <button class="btn btn-primary full-width">Mulai 60s Blitz</button>
+            </article>
+
+            <article class="game-mode-card" data-start-game="error">
+              <div class="gm-badge">Written Expression • Ketelitian</div>
+              <div class="gm-icon">🦅</div>
+              <h3>Error Hunter</h3>
+              <p>Temukan kata atau frasa yang salah secara gramatikal dengan mengklik segmen [A] [B] [C] [D] langsung di kalimat.</p>
+              <button class="btn btn-primary full-width">Mulai Berburu Error</button>
+            </article>
+
+            <article class="game-mode-card" data-start-game="reading">
+              <div class="gm-badge">Reading • Analisis Teks</div>
+              <div class="gm-icon">🔍</div>
+              <h3>Reading Detective</h3>
+              <p>Analisis bacaan ilmiah TOEFL dengan fitur stabilo kalimat bukti dan pembahasan mendalam per pertanyaan.</p>
+              <button class="btn btn-primary full-width">Buka Kasus Reading</button>
+            </article>
+
+            <article class="game-mode-card" data-start-game="listening">
+              <div class="gm-badge">Listening • Audio TTS</div>
+              <div class="gm-icon">🎧</div>
+              <h3>Listening Echo</h3>
+              <p>Putar dialog kampus &amp; mini-lecture bersuara, atur kecepatan 0.85x/1x, lalu jawab pertanyaan dengan transkrip pembahasan.</p>
+              <button class="btn btn-primary full-width">Mulai Sesi Audio</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Active Game Stage -->
+        <div id="activeGameStage" class="hidden"></div>
+      </section>
+
+      <!-- VIEW: MISTAKE BANK / REVIEW -->
+      <section id="view-review" class="view">
+        <div class="section-header-row">
+          <div>
+            <h2>📝 Bank Salah &amp; Pembahasan</h2>
+            <p>Semua soal yang pernah keliru saat bermain otomatis tersimpan di sini agar kamu bisa mengulanginya.</p>
+          </div>
+          <button class="btn btn-outline" id="clearMistakesBtn">🗑️ Bersihkan Daftar</button>
+        </div>
+        <div id="mistakeListContainer" class="mistake-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
