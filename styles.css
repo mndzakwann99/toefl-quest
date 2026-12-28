@@ -605,6 +605,88 @@ body {
 .diff-menengah { background: var(--warning-soft); color: var(--warning); }
 .diff-lanjutan { background: var(--danger-soft); color: var(--danger); }
 
+/* Daily Goal & Streak Card */
+.daily-goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+}
+
+.daily-goal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.daily-goal-top h2 { font-size: 1.2rem; margin-bottom: 2px; }
+.daily-goal-top p { font-size: 0.88rem; color: var(--text-muted); }
+
+.daily-goal-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.daily-streak-badge {
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.daily-bar-fill {
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+}
+
+.daily-goal-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.week-strip {
+  display: flex;
+  gap: 8px;
+}
+
+.day-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.day-dot.done {
+  background: var(--success-soft);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--success);
+}
+
+.day-dot.today {
+  border-color: var(--primary);
+}
+
 .question-text {
   font-size: 1.15rem;
   font-weight: 700;

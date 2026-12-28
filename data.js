@@ -11,7 +11,9 @@ window.TOEFL_DATA = {
     { id: "eagle_eye", name: "Eagle Eye", desc: "Selesaikan Error Hunter tanpa salah", icon: "🦅", condition: (s) => s.perfectGames.includes("error") },
     { id: "detective", name: "Reading Detective", desc: "Selesaikan 1 paket Reading Detective", icon: "🔍", condition: (s) => (s.gamesPlayed.reading || 0) >= 1 },
     { id: "sharp_ear", name: "Sharp Ear", desc: "Selesaikan 1 sesi Listening Echo", icon: "🎧", condition: (s) => (s.gamesPlayed.listening || 0) >= 1 },
-    { id: "xp_500", name: "TOEFL Warrior", desc: "Kumpulkan total 500 XP", icon: "🏆", condition: (s) => s.xp >= 500 }
+    { id: "xp_500", name: "TOEFL Warrior", desc: "Kumpulkan total 500 XP", icon: "🏆", condition: (s) => s.xp >= 500 },
+    { id: "daily_goal_1", name: "Target Tercapai", desc: "Penuhi Target Harian XP pertamamu", icon: "🎯", condition: (s) => (s.completedDates || []).length >= 1 },
+    { id: "daily_streak_3", name: "Konsisten 3 Hari", desc: "Capai Target Harian 3 hari berturut-turut", icon: "📅", condition: (s) => (s.dailyStreak || 0) >= 3 }
   ],
 
   concepts: [

@@ -6,6 +6,12 @@
 
   const defaultState = {
     xp: 0,
+    dailyGoal: 50,
+    dailyXp: 0,
+    dailyStreak: 0,
+    lastDailyDate: "",
+    lastGoalMetDate: "",
+    completedDates: [],
     bestStreak: 0,
     masteredConcepts: [],
     unlockedBadges: [],
@@ -64,9 +70,44 @@
     return { level, currentLevelXp, nextLevelXp: 100, rankName };
   }
 
+  function getDateKey(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function syncDailyRollover() {
+    const today = getDateKey(0);
+    const yesterday = getDateKey(-1);
+    if (state.lastDailyDate !== today) {
+      state.dailyXp = 0;
+      state.lastDailyDate = today;
+    }
+    if (state.lastGoalMetDate && state.lastGoalMetDate !== today && state.lastGoalMetDate !== yesterday) {
+      state.dailyStreak = 0;
+    }
+  }
+
   function addXP(amount, reason = "") {
+    syncDailyRollover();
+    const today = getDateKey(0);
+    const yesterday = getDateKey(-1);
     const prevLevel = getLevelInfo(state.xp).level;
     state.xp += amount;
+    state.dailyXp += amount;
+
+    if (state.dailyXp >= state.dailyGoal && !state.completedDates.includes(today)) {
+      state.completedDates.push(today);
+      if (state.completedDates.length > 30) state.completedDates.shift();
+      state.dailyStreak = state.lastGoalMetDate === yesterday ? (state.dailyStreak || 0) + 1 : 1;
+      state.lastGoalMetDate = today;
+      window.SoundFX.levelUp();
+      showToast(`🎯 Target Harian Tercapai! Runtutan: ${state.dailyStreak} hari!`);
+    }
+
     const newLevel = getLevelInfo(state.xp).level;
     if (newLevel > prevLevel) {
       window.SoundFX.levelUp();
@@ -77,6 +118,7 @@
     checkBadges();
     saveState();
     renderHUD();
+    if (activeView === "dashboard") renderDashboard();
   }
 
   function checkBadges() {
@@ -182,9 +224,11 @@
   }
 
   function renderHUD() {
+    syncDailyRollover();
     const info = getLevelInfo(state.xp);
     document.getElementById("hudLevel").textContent = `Lv. ${info.level}`;
     document.getElementById("hudXP").textContent = `${state.xp} XP`;
+    document.getElementById("hudDailyStreak").textContent = `${state.dailyStreak || 0} Hari`;
     document.getElementById("hudStreak").textContent = state.bestStreak;
     document.getElementById("mistakeCountPill").textContent = state.mistakes.length;
   }
@@ -198,6 +242,7 @@
 
   // --- Dashboard ---
   function renderDashboard() {
+    syncDailyRollover();
     const info = getLevelInfo(state.xp);
     document.getElementById("dashRankName").textContent = info.rankName;
     document.getElementById("dashXpBar").style.width = `${info.currentLevelXp}%`;
@@ -208,6 +253,38 @@
     const totalGames = Object.values(state.gamesPlayed).reduce((a, b) => a + b, 0);
     document.getElementById("statGamesPlayed").textContent = totalGames;
     document.getElementById("statBadgesCount").textContent = `${state.unlockedBadges.length}/${DATA.badges.length}`;
+
+    // Daily Goal & 7-Day Streak Strip
+    const pct = Math.min(100, Math.round((state.dailyXp / state.dailyGoal) * 100));
+    document.getElementById("dailyXpBar").style.width = `${pct}%`;
+    document.getElementById("dailyXpText").textContent = `${state.dailyXp} / ${state.dailyGoal} XP hari ini (${pct}%)`;
+    document.getElementById("dailyStreakBadge").textContent = `📅 ${state.dailyStreak || 0} Hari Beruntun`;
+    document.getElementById("dailyGoalSubtitle").textContent =
+      state.dailyXp >= state.dailyGoal
+        ? "✅ Target hari ini sudah tercapai! Keren, pertahankan besok ya!"
+        : `Butuh ${state.dailyGoal - state.dailyXp} XP lagi hari ini untuk menjaga runtutan belajarmu.`;
+
+    document.querySelectorAll("#dailyGoalSelector .filter-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.goal) === state.dailyGoal);
+    });
+
+    const dayNames = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const weekHtml = [];
+    for (let i = -6; i <= 0; i++) {
+      const key = getDateKey(i);
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const label = dayNames[d.getDay()];
+      const done = state.completedDates.includes(key);
+      const isToday = i === 0;
+      weekHtml.push(
+        `<div class="day-dot ${done ? "done" : ""} ${isToday ? "today" : ""}" title="${key}">
+          <span>${label}</span>
+          <span>${done ? "✓" : "•"}</span>
+        </div>`
+      );
+    }
+    document.getElementById("weekStrip").innerHTML = weekHtml.join("");
 
     const badgesGrid = document.getElementById("badgesGrid");
     badgesGrid.innerHTML = DATA.badges
@@ -1113,6 +1190,16 @@
         gameDifficulty = btn.dataset.diff;
         document.querySelectorAll("#difficultyFilterPills .filter-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#dailyGoalSelector .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.SoundFX.click();
+        state.dailyGoal = Number(btn.dataset.goal);
+        saveState();
+        renderDashboard();
+        showToast(`🎯 Target harian diubah menjadi ${state.dailyGoal} XP`);
       });
     });
 

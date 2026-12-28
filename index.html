@@ -35,6 +35,10 @@
           <span class="divider">•</span>
           <span id="hudXP">0 XP</span>
         </div>
+        <div class="stat-chip streak-chip" title="Hari Belajar Beruntun">
+          <span>📅</span>
+          <span id="hudDailyStreak">0 Hari</span>
+        </div>
         <div class="stat-chip streak-chip" title="Rekor Combo Terbaik">
           <span>🔥</span>
           <span id="hudStreak">0</span>
@@ -84,6 +88,30 @@
                 <div class="mini-stat-lbl">Lencana Diraih</div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="daily-goal-card">
+          <div class="daily-goal-top">
+            <div>
+              <h2>🎯 Target Harian &amp; Runtutan Belajar</h2>
+              <p id="dailyGoalSubtitle">Kumpulkan XP hari ini untuk menjaga runtutan belajarmu!</p>
+            </div>
+            <div class="daily-goal-controls">
+              <span class="daily-streak-badge" id="dailyStreakBadge">📅 0 Hari Beruntun</span>
+              <div class="filter-pills" id="dailyGoalSelector" aria-label="Pilih Target XP Harian">
+                <button class="filter-btn" data-goal="50">50 XP</button>
+                <button class="filter-btn" data-goal="100">100 XP</button>
+                <button class="filter-btn" data-goal="150">150 XP</button>
+              </div>
+            </div>
+          </div>
+          <div class="xp-bar-wrap" style="margin-top:14px;">
+            <div class="xp-bar-fill daily-bar-fill" id="dailyXpBar" style="width: 0%"></div>
+          </div>
+          <div class="daily-goal-bottom">
+            <span id="dailyXpText">0 / 50 XP hari ini</span>
+            <div class="week-strip" id="weekStrip"></div>
           </div>
         </div>
 
